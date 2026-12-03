@@ -54,6 +54,8 @@ class HealthResponse(BaseModel):
     version: str
     db_connected: bool
     timestamp: datetime
+    git_sha: str = ""
+    build_updated_at: str = ""
 
 
 class ContractCreate(BaseModel):

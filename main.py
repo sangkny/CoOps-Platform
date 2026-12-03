@@ -107,7 +107,13 @@ app.include_router(
 
 @app.get("/")
 async def root(settings: Settings = Depends(get_settings)) -> dict[str, str]:
-    return {"service": settings.service_name, "docs": "/docs"}
+    return {
+        "service": settings.service_name,
+        "version": settings.version,
+        "git_sha": settings.git_sha,
+        "build_updated_at": settings.build_updated_at,
+        "docs": "/docs",
+    }
 
 
 if __name__ == "__main__":

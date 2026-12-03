@@ -27,10 +27,13 @@ async def health(
     except Exception as exc:
         log.warning("DB 체크 실패: %s", exc)
 
+    now = datetime.now(timezone.utc)
     return HealthResponse(
         status="ok" if ok else "degraded",
         service=settings.service_name,
         version=settings.version,
         db_connected=ok,
-        timestamp=datetime.now(timezone.utc),
+        timestamp=now,
+        git_sha=settings.git_sha,
+        build_updated_at=settings.build_updated_at or now.isoformat(),
     )

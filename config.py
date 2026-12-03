@@ -19,6 +19,9 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://dev:dev@postgres:5432/mediiot"
     )
     redis_url: str = "redis://redis:6379/0"
+    # Build / publication metadata (compose·CI 주입; 기본값은 로컬 개발)
+    git_sha: str = "unknown"
+    build_updated_at: str = ""
 
 
 @lru_cache
