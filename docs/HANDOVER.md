@@ -2,35 +2,34 @@
 
 > 2026-12-03 · Host: MEDIIOT-SKLEE · Branch: `main`
 
+## Portfolio
+
+| Field | Value |
+|-------|-------|
+| Canonical revision | `PORTFOLIO-ARCH-2026-12-03.1` |
+| Canonical SHA | `297920876882772beb6f08ce8f3e76b28566b489` |
+| Ownership | `ops-platform` |
+| Local map | `docs/PARENT-PLATFORM-REFERENCE.md` · discrepancies → parent owner |
+| Agent rules | `AGENTS.md` (XPN-001) |
+
 ## Git
 
 | Item | Value |
 |------|-------|
-| Baseline (prior tip) | `10450cd77a0b5ee12bb7daac06d6aaf7f0c6ffc9` |
-| Reliability tip (= origin/main) | `2117ca66bc0d78956c5adbb205873be658397fc9` |
-| Feature (ontology) | `71e4bb96e22cf78e96a18e91c35292d1fc05a13d` |
+| Portfolio registry checkpoint | `10450cd` (parent YAML; lag) |
+| Prior reliability tip | `c8d5b6e613d7042e775f501185c1b76cfe17bc05` |
 | Remote | `https://github.com/sangkny/CoOps-Platform.git` |
-| Dirty at start of reliability pass | clean (0) |
+| Parent gitlink (observed) | `52150ea` — **not** auto-updated |
 
-## This reliability checkpoint
+## Recent verified work
 
-- Integrity scripts + findings doc; ontology hardening; integration evidence
-- Astryx: **NOT_APPLICABLE**
-- CI: **CI_DEFERRED** (workflow_dispatch / path-filtered PR only)
-
-## Verification (local)
-
-- `coops-api-dev` healthy; restart → healthy ~9s; `:8003` health+ontology 200
-- shared-libs mount tip `073dd8f` (successor of `b1b945c`); import smoke OK
-- Integrity vs HEAD: truncated=0 (host/WSL)
-- Full suite: `pytest -m "not slow"` in container (see release record)
-
-## Parent platform
-
-See `docs/INTEGRATION-STATUS-2026-12-03.md`. Gateway ops path currently 200;
-historical 502 tied to medi-iot restart — no peer edits.
+- Ontology stats + integrity gate + reliability docs
+- Portfolio architecture alignment (Mermaid, XPN-001, discrepancy report)
+- CoOps-owned contract smoke: `scripts/smoke_ontology_contract.py`
+- Astryx: **NOT_APPLICABLE** · CI: **CI_DEFERRED**
 
 ## Next task
 
-Dashboard CoOps page E2E against published ontology contract; optional compose
-build-metadata env injection (requires parent authorization).
+1. Consumer dashboard E2E (dashboard repo; CoOps contract ready)  
+2. Parent-authorized gitlink / registry checkpoint refresh (XPN-001)  
+3. Stripe/notifications polish on CoOps independently

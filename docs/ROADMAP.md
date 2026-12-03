@@ -18,10 +18,17 @@
 - Docker restart recovery + shared-libraries `b1b945c`/`073dd8f` compatibility evidence
 - Document gateway 502 / medi-iot restart as parent-side (observe-only)
 
+## Checkpoint 2026-12-03 (portfolio alignment)
+
+- Align to `PORTFOLIO-ARCH-2026-12-03.1` @ `2979208…`
+- Local Mermaid + `PARENT-PLATFORM-REFERENCE` + XPN-001 in `AGENTS.md`
+- Discrepancy report for parent owner (gitlink/registry lag)
+- CoOps-owned ontology contract smoke script (dashboard E2E remains consumer-side)
+
 ## Next approved product tasks
 
-1. Dashboard CoOps page E2E against live ontology stats (dashboard repo; CoOps contract stable)
-2. Optional: inject `GIT_SHA`/`BUILD_UPDATED_AT` into compose `coops-api` env (parent compose — needs authorization)
+1. Dashboard CoOps page E2E (dashboard repo) — CoOps smoke: `python scripts/smoke_ontology_contract.py`
+2. Optional: inject `GIT_SHA`/`BUILD_UPDATED_AT` into compose `coops-api` env (parent — needs authorization)
 3. Stripe/notifications backlog (metered usage ops polish) without blocking on gateway
 4. Astryx only if/when a CoOps-owned SPA is introduced — reuse `@mediiot/design-system` optionally
 

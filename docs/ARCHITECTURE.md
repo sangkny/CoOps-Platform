@@ -1,44 +1,57 @@
 # CoOps-Platform Architecture
 
-> Updated: 2026-12-03 · Service: `coops` · Domain: BUSINESS
+> Updated: 2026-12-03 · Service: `coops` · Domain: BUSINESS  
+> Portfolio: `PORTFOLIO-ARCH-2026-12-03.1` @ `297920876882772beb6f08ce8f3e76b28566b489`  
+> Detail: [PARENT-PLATFORM-REFERENCE.md](PARENT-PLATFORM-REFERENCE.md) · Contracts: [API-CONTRACTS.md](API-CONTRACTS.md)
 
 ## Role
 
-Independent ops/business automation API: contracts, approvals (Ontology + Lore),
-billing/Stripe, content agents, notifications. Consumed by the parent gateway as
-`/api/ops/*` and by `dashboard` CoOps / OntologyMonitor pages.
+**ops-platform** ownership — independent ops/business automation API (contracts, approvals + BUSINESS Ontology/Lore, billing/Stripe, content agents, notifications). Parent COMPOSITION submodule; not a clinical or SkinAI/LookScan runtime participant.
+
+## Portfolio relationships (Mermaid)
+
+```mermaid
+flowchart TB
+  subgraph PARENT["projects COMPOSITION"]
+    GW["api-gateway :8090"]
+    DASH[dashboard]
+    HA[health-aggregator]
+  end
+  SL["shared-libraries\nRUNTIME_DEPENDENCY"]
+  CO["CoOps-Platform\nops-platform"]
+  PARENT -->|COMPOSITION gitlink| CO
+  SL -->|PYTHONPATH mount| CO
+  GW -->|"/api/ops/*"| CO
+  DASH -->|ontology/ops HTTP| CO
+  HA -->|BACKEND_OPS_URL /health| CO
+  CO -.->|"NOT_APPLICABLE"| AX[Astryx / Design System]
+```
 
 ## Boundaries
 
 | Concern | Ownership |
 |---------|-----------|
-| BUSINESS ontology rules | `shared-libraries/ontology` (runtime mount; not a mandatory product clone) |
-| SaaS billing helpers | `shared-libraries/saas` |
-| Product routes / ORM / alembic | this repository |
-| Parent compose / gateway | `projects/docker-compose.dev.yml` (COMPOSITION only) |
-| Clinical / LOOKSCAN | out of scope (read-only peer) |
-| Tracked-file integrity | `scripts/check_tracked_file_integrity.{sh,py}` (pre-publish gate) |
+| Product routes / ORM / alembic | this repository (`ops-platform`) |
+| BUSINESS ontology rules / auth / saas helpers | `shared-libraries` via compose mount (RUNTIME_DEPENDENCY) |
+| Parent compose / gateway / dashboard | `projects` (COMPOSITION / infra) |
+| Clinical / LOOKSCAN / SkinAI | out of scope |
+| Tracked-file integrity | `scripts/check_tracked_file_integrity.{sh,py}` |
 
 ## API surface (selected)
 
-- `GET /health` — status, `version`, `git_sha`, `build_updated_at`
-- `GET /api/v1/ontology/stats` — business pass-rate, pending approvals, high-risk sample (`is_empty`, auth posture in `docs/API-CONTRACTS.md`)
+- `GET /health` — `version`, `git_sha`, `build_updated_at`, DB ping
+- `GET /api/v1/ontology/stats` — BUSINESS aggregate (`is_empty`, auth posture)
 - Approvals / contracts / billing / stripe / notifications / content agents
 
 ## Reliability
 
-- Service must remain verifiable on host port `:8003` even when parent gateway/MEDI fail.
-- Unexpected worktree truncation is detected via integrity scripts (never blindly restore dirty WIP).
+- Independently verifiable on `:8003` even if gateway/MEDI fail.
+- Truncation gate before publish; never blind-restore dirty WIP.
 
-## UI
+## UI / Astryx
 
-This repository is **API-only**. There is no first-party web SPA to migrate to
-Meta Astryx. Operator UI lives in the sibling `dashboard` (separate release authority).
+**API-only.** Astryx and `@mediiot/design-system` are **NOT_APPLICABLE** (optional portfolio packages elsewhere; no forced migration).
 
 ## Build metadata
 
-Inject via environment (compose/CI):
-
-- `GIT_SHA`
-- `BUILD_UPDATED_AT` (ISO-8601)
-- `VERSION` / settings `version` (default `0.1.0`)
+Env: `GIT_SHA`, `BUILD_UPDATED_AT`, settings `version` (default `0.1.0`).
