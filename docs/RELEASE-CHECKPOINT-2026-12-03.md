@@ -5,6 +5,7 @@
 | Project | CoOps-Platform |
 | Channel | GitHub `main` publication (not production deploy) |
 | Base SHA | `1b18cce56656c617ad89ea4eae5053d4a125fd30` |
+| Checkpoint SHA | `71e4bb96e22cf78e96a18e91c35292d1fc05a13d` |
 | Patent / Book artifacts | None published in this checkpoint |
 | Confidential data | None |
 
