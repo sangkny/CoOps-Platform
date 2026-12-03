@@ -36,6 +36,10 @@ class OntologyStatsResponse(BaseModel):
     )
     high_risk_contracts: list[HighRiskBrief] = Field(
         default_factory=list,
-        description="risk_level ∈ {high, critical} 최근 분석 샘플",
+        description="risk_level ∈ {high, critical} 최근 분석 샘플 (계약번호 중복 제거)",
     )
     pending_approvals: int = Field(ge=0, default=0)
+    is_empty: bool = Field(
+        default=False,
+        description="금일 분석 건수 0 — pass_rate=1.0 은 실패 미관측을 의미",
+    )

@@ -9,24 +9,25 @@
 - Content agents (Video/SNS/Investor)
 - Notifications inbox + retention (E R1–R3)
 - Four-agent approval decision + audit lore (`1b18cce`)
+- Ontology stats API + build metadata (`71e4bb9` … tip `10450cd`)
 
-## Checkpoint 2026-12-03
+## Checkpoint 2026-12-03 (reliability)
 
-- Restore accidental local truncations (do not publish)
-- Ship missing `GET /api/v1/ontology/stats` wired since billing era
-- Health/root build metadata (`version`, `git_sha`, `build_updated_at`)
-- Document Astryx: **not applicable** to this API repo
+- Investigate zero-byte truncations; add integrity gate (`scripts/check_tracked_file_integrity.*`)
+- Harden ontology stats (dedupe, empty-state `is_empty`, invalid Bearer → 401, DB → 503)
+- Docker restart recovery + shared-libraries `b1b945c`/`073dd8f` compatibility evidence
+- Document gateway 502 / medi-iot restart as parent-side (observe-only)
 
 ## Next approved product tasks
 
-1. ~~Stabilize `coops-api-dev` after ontology module landing; local pytest green~~ (done 2026-12-03)
-2. Restore parent `api-gateway` ops proxy (502 while `medi-iot-api` restart loop) then confirm `GET /api/ops/api/v1/ontology/stats` via :8090
-3. Dashboard CoOps page end-to-end against live ontology stats (dashboard repo)
-4. Optional: inject `GIT_SHA`/`BUILD_UPDATED_AT` into compose `coops-api` env
-5. Astryx only if/when a CoOps-owned SPA is introduced — reuse `@mediiot/design-system` optionally
+1. Dashboard CoOps page E2E against live ontology stats (dashboard repo; CoOps contract stable)
+2. Optional: inject `GIT_SHA`/`BUILD_UPDATED_AT` into compose `coops-api` env (parent compose — needs authorization)
+3. Stripe/notifications backlog (metered usage ops polish) without blocking on gateway
+4. Astryx only if/when a CoOps-owned SPA is introduced — reuse `@mediiot/design-system` optionally
 
 ## Explicit non-goals
 
 - Mandatory dependency on EyeCare / LOOKSCAN / peer clones for runtime
 - Equating GitHub push with production release
 - Forced Meta Astryx migration on API services
+- Blind restore of dirty peer / shared-libraries worktrees

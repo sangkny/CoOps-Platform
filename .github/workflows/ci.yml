@@ -28,7 +28,10 @@ jobs:
           python -m py_compile \
             api/ontology.py \
             services/ontology_stats_service.py \
-            schemas/ontology_dashboard.py
+            schemas/ontology_dashboard.py \
+            scripts/check_tracked_file_integrity.py
+      - name: Tracked-file integrity vs HEAD
+        run: python scripts/check_tracked_file_integrity.py . HEAD
       - name: Note CI_DEFERRED
         run: |
           echo "Full pytest suite is CI_DEFERRED — run locally via coops-api-dev."

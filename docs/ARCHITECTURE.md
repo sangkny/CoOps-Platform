@@ -17,12 +17,18 @@ billing/Stripe, content agents, notifications. Consumed by the parent gateway as
 | Product routes / ORM / alembic | this repository |
 | Parent compose / gateway | `projects/docker-compose.dev.yml` (COMPOSITION only) |
 | Clinical / LOOKSCAN | out of scope (read-only peer) |
+| Tracked-file integrity | `scripts/check_tracked_file_integrity.{sh,py}` (pre-publish gate) |
 
 ## API surface (selected)
 
 - `GET /health` — status, `version`, `git_sha`, `build_updated_at`
-- `GET /api/v1/ontology/stats` — business pass-rate, pending approvals, high-risk sample
+- `GET /api/v1/ontology/stats` — business pass-rate, pending approvals, high-risk sample (`is_empty`, auth posture in `docs/API-CONTRACTS.md`)
 - Approvals / contracts / billing / stripe / notifications / content agents
+
+## Reliability
+
+- Service must remain verifiable on host port `:8003` even when parent gateway/MEDI fail.
+- Unexpected worktree truncation is detected via integrity scripts (never blindly restore dirty WIP).
 
 ## UI
 

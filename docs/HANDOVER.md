@@ -6,29 +6,30 @@
 
 | Item | Value |
 |------|-------|
-| Initial local/remote SHA | `1b18cce56656c617ad89ea4eae5053d4a125fd30` |
-| Final local/remote tip | `7cc2d908389ebac856d504d5b9e6f8ba452b3c62` (= `origin/main`) |
-| Feature commit | `71e4bb96e22cf78e96a18e91c35292d1fc05a13d` |
+| Baseline (prior tip) | `10450cd77a0b5ee12bb7daac06d6aaf7f0c6ffc9` |
+| Feature (ontology) | `71e4bb96e22cf78e96a18e91c35292d1fc05a13d` |
 | Remote | `https://github.com/sangkny/CoOps-Platform.git` |
-| Dirty (pre-checkpoint) | 12 tracked files emptied to 0 bytes (restored from HEAD); empty untracked ontology/.github stubs |
+| Dirty at start of reliability pass | clean (0) |
 
-## What landed this checkpoint
+## This reliability checkpoint
 
-- Implemented `api/ontology.py` + schema/service for dashboard `/ontology/stats`
-- Health/root expose build metadata
-- Architecture / Roadmap / Astryx / Release notes under `docs/`
-- Local verification via `coops-api-dev` pytest (preferred over cloud CI)
+- Integrity scripts + findings doc; ontology hardening; integration evidence
+- Astryx: **NOT_APPLICABLE**
+- CI: **CI_DEFERRED** (workflow_dispatch / path-filtered PR only)
 
-## Astryx
+## Verification (local)
 
-**NOT_APPLICABLE** — no first-party web UI in this repo. See `docs/ASTRYX-APPLICABILITY.md`.
+- `coops-api-dev` healthy; restart → healthy ~9s; `:8003` health+ontology 200
+- shared-libs mount tip `073dd8f` (successor of `b1b945c`); import smoke OK
+- Integrity vs HEAD: truncated=0 (host/WSL)
+- Full suite: `pytest -m "not slow"` in container (see release record)
 
-## Ops notes
+## Parent platform
 
-- Compose service: `coops-api` → host `8003`
-- Shared libs mounted from parent `projects/shared-libraries` (not vendored commit)
-- Full suite CI: **CI_DEFERRED**; use `workflow_dispatch` smoke only
+See `docs/INTEGRATION-STATUS-2026-12-03.md`. Gateway ops path currently 200;
+historical 502 tied to medi-iot restart — no peer edits.
 
 ## Next task
 
-Verify ontology stats against dashboard CoOps page, then continue Stripe/notifications product backlog per `docs/ROADMAP.md`.
+Dashboard CoOps page E2E against published ontology contract; optional compose
+build-metadata env injection (requires parent authorization).

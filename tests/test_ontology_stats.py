@@ -11,6 +11,7 @@ from sqlalchemy import select
 
 from database import async_session_maker
 from models.business import Approval, Contract, ContractAnalysisRecord
+from services.ontology_stats_service import _codes_from_errors_json, _dedupe_high_risk
 
 
 async def _seed_analysis(
@@ -82,6 +83,7 @@ async def test_ontology_stats_shape(client: AsyncClient) -> None:
     assert isinstance(body["top_errors"], list)
     assert isinstance(body["high_risk_contracts"], list)
     assert isinstance(body["pending_approvals"], int)
+    assert "is_empty" in body
     assert body.get("generated_at")
     assert isinstance(body.get("domains_detail"), list)
 
@@ -91,6 +93,12 @@ async def test_ontology_stats_reflects_seeded_rows(client: AsyncClient) -> None:
     await _seed_analysis(
         contract_number="CON-20990101",
         risk_level="high",
+        ontology_passed=False,
+        errors=["BUS-SEM-001 missing currency"],
+    )
+    await _seed_analysis(
+        contract_number="CON-20990101",
+        risk_level="critical",
         ontology_passed=False,
         errors=["BUS-SEM-001 missing currency"],
     )
@@ -107,10 +115,39 @@ async def test_ontology_stats_reflects_seeded_rows(client: AsyncClient) -> None:
     body = r.json()
     assert body["today_validations"] >= 2
     assert body["pending_approvals"] >= 1
-    hi_nums = {row["contract_number"] for row in body["high_risk_contracts"]}
+    assert body["is_empty"] is False
+    hi = body["high_risk_contracts"]
+    hi_nums = [row["contract_number"] for row in hi]
     assert "CON-20990101" in hi_nums
+    # Newest-first dedupe: contract appears once
+    assert hi_nums.count("CON-20990101") == 1
     codes = {e["code"] for e in body["top_errors"]}
-    assert "BUS-SEM-001" in codes or "ONT-BUS-UNSPEC" in codes or bool(codes)
+    assert "BUS-SEM-001" in codes
+
+
+@pytest.mark.asyncio
+async def test_ontology_stats_rejects_invalid_bearer(client: AsyncClient) -> None:
+    r = await client.get(
+        "/api/v1/ontology/stats",
+        headers={"Authorization": "Bearer not-a-jwt"},
+    )
+    assert r.status_code == 401, r.text
+
+
+@pytest.mark.asyncio
+async def test_ontology_stats_allows_valid_staff_token(client: AsyncClient) -> None:
+    tok = await client.post(
+        "/api/v1/auth/token",
+        data={"username": "staff", "password": "staff123"},
+    )
+    assert tok.status_code == 200, tok.text
+    access = tok.json()["access_token"]
+    r = await client.get(
+        "/api/v1/ontology/stats",
+        headers={"Authorization": f"Bearer {access}"},
+    )
+    assert r.status_code == 200, r.text
+    assert r.json()["domain"] == "business"
 
 
 @pytest.mark.asyncio
@@ -121,3 +158,27 @@ async def test_health_exposes_build_metadata(client: AsyncClient) -> None:
     assert "version" in body
     assert "git_sha" in body
     assert "build_updated_at" in body
+
+
+def test_codes_from_errors_json_unit() -> None:
+    assert _codes_from_errors_json('["BUS-SEM-001 x"]') == ["BUS-SEM-001"]
+    assert _codes_from_errors_json("not-json") == ["ONT-BUS-UNSPEC"]
+    assert _codes_from_errors_json(None) == []
+    assert _codes_from_errors_json('[{"code":"BUS-POL-2","message":"x"}]') == ["BUS-POL-2"]
+
+
+def test_dedupe_high_risk_keeps_newest_first() -> None:
+    class Row:
+        def __init__(self, cn: str, risk: str, passed: bool) -> None:
+            self.contract_number = cn
+            self.risk_level = risk
+            self.ontology_passed = passed
+
+    rows = [
+        Row("CON-20990101", "critical", False),
+        Row("CON-20990101", "high", True),
+        Row("CON-20990103", "high", False),
+    ]
+    out = _dedupe_high_risk(rows)
+    assert [x.contract_number for x in out] == ["CON-20990101", "CON-20990103"]
+    assert out[0].risk_level == "critical"
