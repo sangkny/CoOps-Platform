@@ -19,10 +19,11 @@
 
 ## Next approved product tasks
 
-1. Stabilize `coops-api-dev` after ontology module landing; local pytest green
-2. Optional: seed Stripe plan mappings smoke on running compose (already scripted)
-3. Dashboard CoOps page end-to-end against live `/api/ops/api/v1/ontology/stats` (dashboard repo)
-4. Astryx only if/when a CoOps-owned SPA is introduced — reuse `@mediiot/design-system` optionally
+1. ~~Stabilize `coops-api-dev` after ontology module landing; local pytest green~~ (done 2026-12-03)
+2. Restore parent `api-gateway` ops proxy (502 while `medi-iot-api` restart loop) then confirm `GET /api/ops/api/v1/ontology/stats` via :8090
+3. Dashboard CoOps page end-to-end against live ontology stats (dashboard repo)
+4. Optional: inject `GIT_SHA`/`BUILD_UPDATED_AT` into compose `coops-api` env
+5. Astryx only if/when a CoOps-owned SPA is introduced — reuse `@mediiot/design-system` optionally
 
 ## Explicit non-goals
 
