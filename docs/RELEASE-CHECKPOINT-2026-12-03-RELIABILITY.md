@@ -33,6 +33,6 @@
 
 ## Parent-owner packet
 
-- Published tip SHA: _(filled after push)_
+- Published tip SHA: `2117ca66bc0d78956c5adbb205873be658397fc9`
 - Compatibility: API-compatible with shared-libraries `b1b945c`; runtime-verified on `073dd8f`
 - Independent verify: `curl http://localhost:8003/health` and `/api/v1/ontology/stats`

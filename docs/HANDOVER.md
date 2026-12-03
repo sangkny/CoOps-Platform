@@ -7,6 +7,7 @@
 | Item | Value |
 |------|-------|
 | Baseline (prior tip) | `10450cd77a0b5ee12bb7daac06d6aaf7f0c6ffc9` |
+| Reliability tip (= origin/main) | `2117ca66bc0d78956c5adbb205873be658397fc9` |
 | Feature (ontology) | `71e4bb96e22cf78e96a18e91c35292d1fc05a13d` |
 | Remote | `https://github.com/sangkny/CoOps-Platform.git` |
 | Dirty at start of reliability pass | clean (0) |
