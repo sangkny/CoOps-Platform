@@ -25,11 +25,18 @@
 - Discrepancy report for parent owner (gitlink/registry lag)
 - CoOps-owned ontology contract smoke script (dashboard E2E remains consumer-side)
 
+## Checkpoint 2026-12-04 (ops advance)
+
+- Adopt portfolio `…03.2` / `…04.1`
+- Stability + ontology auth matrix verified
+- Consumer fixtures for Dashboard + XPN-001 advisory
+- `inbox/summary` + Stripe status readiness (no live charges)
+
 ## Next approved product tasks
 
-1. Dashboard CoOps page E2E (dashboard repo) — CoOps smoke: `python scripts/smoke_ontology_contract.py`
+1. Dashboard CoOps page E2E using `docs/consumer-fixtures/ontology-stats/` (dashboard repo)
 2. Optional: inject `GIT_SHA`/`BUILD_UPDATED_AT` into compose `coops-api` env (parent — needs authorization)
-3. Stripe/notifications backlog (metered usage ops polish) without blocking on gateway
+3. Continue Stripe portal/metered dry-path ops polish without live charges
 4. Astryx only if/when a CoOps-owned SPA is introduced — reuse `@mediiot/design-system` optionally
 
 ## Explicit non-goals

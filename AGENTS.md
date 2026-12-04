@@ -2,9 +2,10 @@
 
 ## Portfolio alignment
 
-- Canonical portfolio: `sangkny/projects` revision **`PORTFOLIO-ARCH-2026-12-03.1`** SHA **`297920876882772beb6f08ce8f3e76b28566b489`**.
+- Canonical portfolio: adopt **`PORTFOLIO-ARCH-2026-12-03.2`** (completed by **`PORTFOLIO-ARCH-2026-12-04.1`** on parent).
 - Local map: `docs/PARENT-PLATFORM-REFERENCE.md`, `docs/ARCHITECTURE.md`.
 - Ownership: **ops-platform**. Do not absorb EyeCare/LookScan/SkinAI/audit runtimes.
+- Latest XPN note: `docs/XPN-001-COOPS-OPS-ADVANCE-2026-12-04.md`.
 
 ## XPN-001 — cross-project change notification
 

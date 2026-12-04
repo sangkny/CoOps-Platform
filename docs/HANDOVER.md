@@ -1,35 +1,33 @@
 # CoOps-Platform Handover
 
-> 2026-12-03 · Host: MEDIIOT-SKLEE · Branch: `main`
+> 2026-12-04 · Host: MEDIIOT-SKLEE · Branch: `main`
 
 ## Portfolio
 
 | Field | Value |
 |-------|-------|
-| Canonical revision | `PORTFOLIO-ARCH-2026-12-03.1` |
-| Canonical SHA | `297920876882772beb6f08ce8f3e76b28566b489` |
+| Adopted | `PORTFOLIO-ARCH-2026-12-03.2` → completed by `PORTFOLIO-ARCH-2026-12-04.1` |
+| Parent tip (observed) | `c97f66a` |
 | Ownership | `ops-platform` |
-| Local map | `docs/PARENT-PLATFORM-REFERENCE.md` · discrepancies → parent owner |
-| Agent rules | `AGENTS.md` (XPN-001) |
+| XPN | `docs/XPN-001-COOPS-OPS-ADVANCE-2026-12-04.md` |
+| Agent rules | `AGENTS.md` |
 
 ## Git
 
 | Item | Value |
 |------|-------|
-| Portfolio registry checkpoint | `10450cd` (parent YAML; lag) |
-| Prior reliability tip | `c8d5b6e613d7042e775f501185c1b76cfe17bc05` |
+| Prior tip | `1f886f7ce6081688ae8baa254cc9a8590d9a87b3` |
 | Remote | `https://github.com/sangkny/CoOps-Platform.git` |
-| Parent gitlink (observed) | `52150ea` — **not** auto-updated |
+| Parent gitlink | `52150ea` (unchanged; no auto-update) |
+| Registry checkpoint | `10450cd` (lag) |
 
-## Recent verified work
+## This checkpoint
 
-- Ontology stats + integrity gate + reliability docs
-- Portfolio architecture alignment (Mermaid, XPN-001, discrepancy report)
-- CoOps-owned contract smoke: `scripts/smoke_ontology_contract.py`
-- Astryx: **NOT_APPLICABLE** · CI: **CI_DEFERRED**
+- Stability: 20/20 direct+gateway; ontology anon 200 / bad bearer 401 / staff 200 (`is_empty`)
+- Dashboard fixtures under `docs/consumer-fixtures/ontology-stats/`
+- Product: `GET /notifications/inbox/summary`; Stripe status readiness flags (no live charges)
+- Astryx N/A · CI_DEFERRED
 
 ## Next task
 
-1. Consumer dashboard E2E (dashboard repo; CoOps contract ready)  
-2. Parent-authorized gitlink / registry checkpoint refresh (XPN-001)  
-3. Stripe/notifications polish on CoOps independently
+Dashboard consume fixtures; CoOps continues Stripe portal/metered dry-path polish and collaboration inbox UX independently.

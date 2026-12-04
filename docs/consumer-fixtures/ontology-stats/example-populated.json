@@ -1,0 +1,37 @@
+{
+  "domain": "business",
+  "today_validations": 4,
+  "pass_rate": 0.5,
+  "top_errors": [
+    {
+      "code": "BUS-SEM-001",
+      "count": 2,
+      "message": "최근 실패 계약 분석에서 추출"
+    }
+  ],
+  "generated_at": "2026-12-03T09:16:48.962949+00:00",
+  "service": "coops",
+  "domains_detail": [
+    {
+      "domain": "business",
+      "today_validations": 4,
+      "pass_rate": 0.5,
+      "top_errors": [
+        {
+          "code": "BUS-SEM-001",
+          "count": 2,
+          "message": "최근 실패 계약 분석에서 추출"
+        }
+      ]
+    }
+  ],
+  "high_risk_contracts": [
+    {
+      "contract_number": "CON-20990101",
+      "risk_level": "critical",
+      "ontology_passed": false
+    }
+  ],
+  "pending_approvals": 12,
+  "is_empty": false
+}

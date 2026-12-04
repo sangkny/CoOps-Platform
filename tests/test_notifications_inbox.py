@@ -227,6 +227,28 @@ async def test_notifier_notify_writes_inbox_even_when_push_disabled(
 
 
 @pytest.mark.asyncio
+async def test_inbox_summary_returns_unread_and_latest(
+    client: AsyncClient,
+) -> None:
+    staff = await _staff(client)
+    await _seed_inbox_for("staff", n=2, kind="approval_request")
+
+    r = await client.get("/api/v1/notifications/inbox/summary", headers=staff)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["user_id"] == "staff"
+    assert body["unread_count"] >= 2
+    assert body["latest_kind"] is not None
+    assert body["latest_created_at"] is not None
+
+
+@pytest.mark.asyncio
+async def test_inbox_summary_no_auth_401(client: AsyncClient) -> None:
+    r = await client.get("/api/v1/notifications/inbox/summary")
+    assert r.status_code == 401
+
+
+@pytest.mark.asyncio
 async def test_inbox_no_auth_401(client: AsyncClient) -> None:
     r = await client.get("/api/v1/notifications/inbox")
     assert r.status_code == 401

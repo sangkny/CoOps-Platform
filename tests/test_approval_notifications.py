@@ -53,18 +53,27 @@ def _u(prefix: str) -> str:
     return f"{prefix}-{uuid.uuid4().hex[:8]}"
 
 
-async def _create_contract(client: AsyncClient, number: str) -> str:
-    r = await client.post(
-        "/api/v1/contracts/",
-        json={
-            "contract_number": number,
-            "title": "테스트 계약",
-            "party_a": "A",
-            "party_b": "B",
-        },
-    )
-    assert r.status_code == 201, r.text
-    return number
+async def _create_contract(client: AsyncClient, number: str | None = None) -> str:
+    """Create a contract; retry on 409 when random CON-YYYYMMDD collides in shared DB."""
+    last = ""
+    for _ in range(12):
+        cn = number or _unique_contract_number()
+        last = cn
+        r = await client.post(
+            "/api/v1/contracts/",
+            json={
+                "contract_number": cn,
+                "title": "테스트 계약",
+                "party_a": "A",
+                "party_b": "B",
+            },
+        )
+        if r.status_code == 201:
+            return cn
+        if r.status_code == 409 and number is None:
+            continue
+        assert r.status_code == 201, r.text
+    raise AssertionError(f"contract create exhausted retries last={last}")
 
 
 @contextmanager
@@ -95,8 +104,7 @@ async def _inbox_rows_for(user_id: str) -> list:
 
 @pytest.mark.asyncio
 async def test_approval_request_writes_approver_inbox(client: AsyncClient) -> None:
-    cn = _unique_contract_number()
-    await _create_contract(client, cn)
+    cn = await _create_contract(client)
 
     approver = _u("APR")
     requester = _u("REQ")
@@ -135,8 +143,7 @@ async def test_approval_request_writes_approver_inbox(client: AsyncClient) -> No
 
 @pytest.mark.asyncio
 async def test_approve_writes_requester_inbox_approved(client: AsyncClient) -> None:
-    cn = _unique_contract_number()
-    await _create_contract(client, cn)
+    cn = await _create_contract(client)
 
     approver = _u("APR")
     requester = _u("REQ")
@@ -175,8 +182,7 @@ async def test_approve_writes_requester_inbox_approved(client: AsyncClient) -> N
 
 @pytest.mark.asyncio
 async def test_reject_writes_requester_inbox_with_reason(client: AsyncClient) -> None:
-    cn = _unique_contract_number()
-    await _create_contract(client, cn)
+    cn = await _create_contract(client)
 
     approver = _u("APR")
     requester = _u("REQ")
@@ -215,8 +221,7 @@ async def test_reject_writes_requester_inbox_with_reason(client: AsyncClient) ->
 
 @pytest.mark.asyncio
 async def test_request_hook_inbox_works_with_push_dry_run(client: AsyncClient) -> None:
-    cn = _unique_contract_number()
-    await _create_contract(client, cn)
+    cn = await _create_contract(client)
 
     approver = _u("APR-DRY")
     requester = _u("REQ-DRY")

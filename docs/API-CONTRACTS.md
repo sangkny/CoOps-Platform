@@ -35,3 +35,18 @@ Dashboard/ops BUSINESS ontology aggregate.
 - Valid Bearer access token → **200** (caller logged at debug).
 - Present but invalid Bearer → **401**.
 - Aggregation DB failure → **503** `{ "error": "ontology_stats_unavailable", ... }`.
+
+Fixtures for Dashboard: `docs/consumer-fixtures/ontology-stats/`.
+
+## Notifications collaboration
+
+### `GET /api/v1/notifications/inbox/summary`
+
+Auth required. Returns `unread_count`, `latest_created_at`, `latest_kind`, `latest_title`.
+
+## Stripe readiness (no live charges)
+
+### `GET /api/v1/billing/stripe/status`
+
+Additive fields: `webhook_secret_configured`, `checkout_ready`, `live_charges_allowed`,
+`metered_usage_route`, `portal_route`. Does not call Stripe network APIs.

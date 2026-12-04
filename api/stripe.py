@@ -12,6 +12,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database import get_db
+from pydantic import BaseModel, Field
+
 from saas.schemas import (
     StripeCheckoutRequest,
     StripeCheckoutResponse,
@@ -21,9 +23,27 @@ from saas.schemas import (
     StripePlanMappingRequest,
     StripePortalRequest,
     StripePortalResponse,
-    StripeStatusResponse,
     StripeWebhookResponse,
 )
+
+
+class CoOpsStripeStatusResponse(BaseModel):
+    """Operational readiness — no secrets; no live Stripe calls."""
+
+    enabled: bool
+    public_key: str | None = None
+    supported_events: list[str]
+    webhook_secret_configured: bool = False
+    checkout_ready: bool = Field(
+        default=False,
+        description="enabled and secret present (same as enabled gate)",
+    )
+    metered_usage_route: str = "/api/v1/billing/stripe/metered-usage"
+    portal_route: str = "/api/v1/billing/stripe/portal"
+    live_charges_allowed: bool = Field(
+        default=False,
+        description="Always false in CoOps ops policy unless explicitly enabled + live key",
+    )
 from saas.stripe_service import (
     SUPPORTED_EVENTS,
     StripeDisabled,
@@ -35,13 +55,18 @@ log = logging.getLogger("api.stripe")
 router = APIRouter()
 
 
-@router.get("/status", response_model=StripeStatusResponse)
-async def stripe_status() -> StripeStatusResponse:
+@router.get("/status", response_model=CoOpsStripeStatusResponse)
+async def stripe_status() -> CoOpsStripeStatusResponse:
     cfg = coops_stripe.config
-    return StripeStatusResponse(
+    secret = (getattr(cfg, "secret_key", None) or "")
+    live_key = secret.startswith("sk_live")
+    return CoOpsStripeStatusResponse(
         enabled=cfg.enabled,
         public_key=cfg.public_key if cfg.enabled else None,
         supported_events=sorted(SUPPORTED_EVENTS),
+        webhook_secret_configured=bool(cfg.webhook_secret),
+        checkout_ready=bool(cfg.enabled),
+        live_charges_allowed=bool(cfg.enabled and live_key),
     )
 
 

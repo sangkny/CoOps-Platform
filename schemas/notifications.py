@@ -65,6 +65,16 @@ class InboxListResponse(BaseModel):
     items: list[InboxItemOut]
 
 
+class InboxSummaryResponse(BaseModel):
+    """Lightweight collaboration badge payload (unread + latest stamp)."""
+
+    user_id: str
+    unread_count: int = Field(ge=0)
+    latest_created_at: datetime | None = None
+    latest_kind: str | None = None
+    latest_title: str | None = None
+
+
 class MarkReadAllResult(BaseModel):
     updated: int
 

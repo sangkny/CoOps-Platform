@@ -31,6 +31,7 @@ from schemas.notifications import (
     DeviceRegisterRequest,
     InboxItemOut,
     InboxListResponse,
+    InboxSummaryResponse,
     MarkReadAllResult,
     SendResult,
     SendTestRequest,
@@ -135,6 +136,29 @@ async def admin_send_test(
 
 
 # ── In-app inbox (E-R2-Day 1) ────────────────────────────────────────
+
+
+@router.get(
+    "/inbox/summary",
+    response_model=InboxSummaryResponse,
+    summary="본인 인박스 요약 (미읽음 수·최신 알림) — collaboration badge",
+)
+async def inbox_summary(
+    db: AsyncSession = Depends(get_db),
+    user: dict = Depends(current_user_strict),
+) -> InboxSummaryResponse:
+    unread = await coops_inbox.unread_count(db, user_id=user["user_id"])
+    latest_rows = await coops_inbox.list_for_user(
+        db, user_id=user["user_id"], unread_only=False, limit=1,
+    )
+    latest = latest_rows[0] if latest_rows else None
+    return InboxSummaryResponse(
+        user_id=user["user_id"],
+        unread_count=unread,
+        latest_created_at=getattr(latest, "created_at", None),
+        latest_kind=getattr(latest, "kind", None),
+        latest_title=getattr(latest, "title", None),
+    )
 
 
 def _inbox_to_out(row) -> InboxItemOut:

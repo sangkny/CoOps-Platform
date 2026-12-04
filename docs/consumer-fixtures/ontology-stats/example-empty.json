@@ -1,0 +1,19 @@
+{
+  "domain": "business",
+  "today_validations": 0,
+  "pass_rate": 1.0,
+  "top_errors": [],
+  "generated_at": "2026-12-04T14:00:00+00:00",
+  "service": "coops",
+  "domains_detail": [
+    {
+      "domain": "business",
+      "today_validations": 0,
+      "pass_rate": 1.0,
+      "top_errors": []
+    }
+  ],
+  "high_risk_contracts": [],
+  "pending_approvals": 0,
+  "is_empty": true
+}

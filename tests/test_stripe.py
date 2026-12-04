@@ -88,7 +88,12 @@ async def _ensure_paid_plan_mapping() -> tuple[str, str]:
 async def test_stripe_status_default_disabled(client: AsyncClient) -> None:
     r = await client.get("/api/v1/billing/stripe/status")
     assert r.status_code == 200
-    assert r.json()["enabled"] is False
+    body = r.json()
+    assert body["enabled"] is False
+    assert body["checkout_ready"] is False
+    assert body["live_charges_allowed"] is False
+    assert "webhook_secret_configured" in body
+    assert body["metered_usage_route"].endswith("/metered-usage")
 
 
 @pytest.mark.asyncio
@@ -100,6 +105,9 @@ async def test_stripe_status_enabled_shows_public_key(
     body = r.json()
     assert body["enabled"] is True
     assert body["public_key"] == "pk_test_dummy"
+    assert body["checkout_ready"] is True
+    # test helper uses sk_test — must not claim live charges
+    assert body["live_charges_allowed"] is False
 
 
 # ── 2. /checkout ──────────────────────────────────────────────

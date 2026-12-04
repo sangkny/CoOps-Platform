@@ -5,38 +5,34 @@ Canonical portfolio (read-only peer; **no forced sync**):
 | Field | Value |
 |-------|-------|
 | Repository | `sangkny/projects` |
-| Revision | `PORTFOLIO-ARCH-2026-12-03.1` |
-| Published SHA | `297920876882772beb6f08ce8f3e76b28566b489` |
+| Revision (adopted) | `PORTFOLIO-ARCH-2026-12-03.2` completed by **`PORTFOLIO-ARCH-2026-12-04.1`** |
+| Parent tip observed | `c97f66a1d49a4afcd6b47866d3158c0676a76ae6` |
+| Prior pin (`.1`) | `297920876882772beb6f08ce8f3e76b28566b489` |
 | Registry | `docs/PROJECT-RELATIONSHIPS.yaml` |
-| Narrative | `docs/PORTFOLIO-ARCHITECTURE.md` |
 
-## This project in the portfolio
+## This project
 
 | Field | Value |
 |-------|-------|
 | id | `CoOps-Platform` |
 | ownership | `ops-platform` |
 | role | ops API submodule |
-| Portfolio checkpoint (registry) | `10450cd` |
-| This repo tip (may advance) | see `docs/HANDOVER.md` |
+| Registry checkpoint | `10450cd` (parent YAML lag) |
+| Tip | see `docs/HANDOVER.md` |
 
-## Relationships (CoOps-relevant)
+## Relationships
 
-| id | Type | Provider → Consumer | Status | Verification |
-|----|------|---------------------|--------|--------------|
-| `rel-parent-coops` | COMPOSITION | CoOps → projects (git submodule) | CONFIRMED | `.gitmodules` path present; parent gitlink **still** `52150ea` (lag vs tip) |
-| `rel-runtime-coops-shared` | RUNTIME_DEPENDENCY | shared-libraries → CoOps | CONFIRMED | compose mount + imports (`auth`, `saas`, `ontology`, `notifications`, `observability`, `agents`, `events`) |
-| `rel-runtime-gateway-backends` | RUNTIME_DEPENDENCY | parent nginx `/api/ops` → coops | CONFIRMED (infra) | `:8090/api/ops/health` 200 observed 2026-12-03; CoOps also independently on `:8003` |
-| Design System / Astryx | OPTIONAL_PACKAGE | shared → * | N/A for CoOps API | **NOT_APPLICABLE** — no SPA |
+| id | Type | Status | Notes |
+|----|------|--------|-------|
+| `rel-parent-coops` | COMPOSITION | CONFIRMED | Parent gitlink still `52150ea` |
+| `rel-runtime-coops-shared` | RUNTIME_DEPENDENCY | CONFIRMED | Mount tip may be `073dd8f`+ |
+| `rel-runtime-gateway-backends` | RUNTIME_DEPENDENCY | CONFIRMED | `/api/ops` — verify `:8003` independently |
+| Astryx / DS | OPTIONAL_PACKAGE | N/A | API-only |
 
-## Consumers (outside CoOps ownership)
+## Consumers
 
-- Parent `api-gateway` (`/api/ops/*`)
-- Parent `dashboard` CoOps / OntologyMonitor pages (HTTP client)
-- Parent `health-aggregator` (`BACKEND_OPS_URL`)
+Gateway `/api/ops/*` · Dashboard ontology/CoOps pages · health-aggregator
 
-## Change notification (XPN-001)
+## XPN-001
 
-See `AGENTS.md`. CoOps **must notify** parent / shared consumers on breaking `/api/v1` or alembic contract changes. CoOps **expects** notification from shared-libraries on auth/policy or export breaks.
-
-Discrepancies for parent owner: `docs/PORTFOLIO-DISCREPANCIES.md`.
+See `AGENTS.md` and `docs/XPN-001-COOPS-OPS-ADVANCE-2026-12-04.md`.

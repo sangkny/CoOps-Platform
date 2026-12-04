@@ -1,8 +1,9 @@
 # CoOps-Platform Architecture
 
 > Updated: 2026-12-03 · Service: `coops` · Domain: BUSINESS  
-> Portfolio: `PORTFOLIO-ARCH-2026-12-03.1` @ `297920876882772beb6f08ce8f3e76b28566b489`  
-> Detail: [PARENT-PLATFORM-REFERENCE.md](PARENT-PLATFORM-REFERENCE.md) · Contracts: [API-CONTRACTS.md](API-CONTRACTS.md)
+> Portfolio: adopt `PORTFOLIO-ARCH-2026-12-03.2` (completed by `PORTFOLIO-ARCH-2026-12-04.1`)  
+> Detail: [PARENT-PLATFORM-REFERENCE.md](PARENT-PLATFORM-REFERENCE.md) · Contracts: [API-CONTRACTS.md](API-CONTRACTS.md)  
+> Consumer fixtures: [consumer-fixtures/ontology-stats/README.md](consumer-fixtures/ontology-stats/README.md)
 
 ## Role
 
